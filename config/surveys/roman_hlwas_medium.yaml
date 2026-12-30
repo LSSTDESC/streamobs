@@ -12,8 +12,8 @@
 # to the MAG_AUTO, truth-anchored convention of the DC2 tables by
 # F158 -0.30 / F106 -0.50 mag (romanisim + SExtractor point-source injections:
 # MAG_AUTO is shallower than PSF-optimal by 0.16-0.38 mag in F158 and
-# 0.39-0.57 mag in F106).  Medium zodiacal level by default; the _zodi_low /
-# _zodi_high maps (10th/90th percentile background) are shipped alongside.
+# 0.39-0.57 mag in F106).  Median zodiacal background over the days a position
+# is observable.
 # F106 and F158.
 # Measured medians (medium zodi): F158 26.06 (26.36 PSF-optimal), F106 26.08, 2,978 deg2
 # The _coverfrac_ maps give the covered fraction of each nside-128 pixel

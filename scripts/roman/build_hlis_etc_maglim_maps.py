@@ -13,9 +13,9 @@ live outside streamobs (pipeline_v1 of that paper):
 2. PSF-optimal 5-sigma point-source depth per exposure from Pandeia 2026.1
    ((S/N)^2 = s^T C^-1 s from Pandeia's per-pixel source rate and covariance),
    for the local zodiacal background from zodipy (Kelsall et al. 1998, scaled to
-   Pandeia's reference backgrounds).  Three zodiacal levels: the median (medium)
-   and the 10th/90th percentiles (low/high) over the days a position is
-   observable.  Exposures are coadded in quadrature in S/N.
+   Pandeia's reference backgrounds), at its median over the days a position is
+   observable (the pipeline also has 10th/90th-percentile maps; only the
+   median ("medium") level is shipped).  Exposures are coadded in quadrature in S/N.
 3. Degraded to nside 128 by averaging the limiting flux over covered sub-pixels.
 
 This script takes those PSF-optimal nside-128 maps and
@@ -29,7 +29,7 @@ This script takes those PSF-optimal nside-128 maps and
   F158 -0.30, F106 -0.50 mag;
 * splits them by tier, using the footprint of the roman_notebooks exposure maps
   map_HLWAS-<tier>_F158.hsp (wide, medium) and the full map for 'all';
-* writes, per tier, band and zodiacal level,
+* writes, per tier and band,
   data/surveys/roman_hlwas_<tier>/roman_hlwas_<tier>_maglim_<band>_etc_zodi_<zodi>_nside128.fits.gz
   plus the F158 covered-fraction map of each nside-128 pixel
   (roman_hlwas_<tier>_coverfrac_f158_nside128.fits.gz);
@@ -56,7 +56,7 @@ import numpy as np
 
 NSIDE = 128
 OFFSET = {"F158": -0.30, "F106": -0.50}
-ZODI = ("low", "medium", "high")
+ZODI = ("medium",)
 TIERS = ("wide", "medium", "all")
 SHARED = ("roman_stellar_efficiency_cutf158.csv", "roman_galaxy_misclass_cutf158.csv",
           "roman_photoerror_f158.csv", "roman_photoerror_f158_catalog.csv",

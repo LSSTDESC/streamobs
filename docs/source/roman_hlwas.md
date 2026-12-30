@@ -24,11 +24,11 @@ PSF-optimal value is the same map before the convention shift.
 | `hlwas_all`    | F106, F158 | 25.978 | 26.28 | 26.083 (medium tier only, 2,978 deg²) | 6,032 deg² |
 | `hlwas_all_fullf106` | F106, F158 | 25.978 | -- | 26.016 | 6,032 deg² |
 
-- `hlwas_wide`: F158 only. Zodiacal low/high medians 25.970 / 25.890.
+- `hlwas_wide`: F158 only.
 - `hlwas_medium`: F106 is newly added relative to the earlier maps.
 - `hlwas_all`: all tiers stacked. F106 is planned only in the medium tier, so the F106
   map covers only the medium part of the footprint (2,978 deg²) and must not be
-  queried elsewhere. Zodiacal low/high shift the F158 median by +0.03 / -0.05 mag.
+  queried elsewhere.
 - `hlwas_all_fullf106` (`config/surveys/roman_hlwas_all_fullf106.yaml`): a
   **hypothetical** configuration with F106 over the whole footprint, using the F158
   exposure pattern. F106 is not actually planned in the wide tier. This is the
@@ -67,11 +67,11 @@ SExtractor give `MAG_AUTO` shallower than PSF-optimal by 0.16--0.38 mag in F158 
 so the maps land on the DC2-relative $\Delta m$ convention the shared tables require.
 The DC2 depth map itself is unchanged (F158 median 26.372 at nside 128).
 
-### Zodiacal variants
+### Zodiacal background
 
-Each band ships three maps: `zodi_low`, `zodi_medium`, `zodi_high`, corresponding to the
-median (medium) and the 10th/90th percentiles (low/high) of the zodiacal background over
-the days a position is observable. The configs use **medium**.
+The maps use the median zodiacal background over the days a position is observable
+(`zodi_medium` in the file names). Maps at the 10th/90th percentiles of the background
+move the F158 median by only +0.03 / -0.05 mag and are not shipped.
 
 ## Files
 
@@ -79,7 +79,7 @@ Per release, in `data/surveys/roman_hlwas_<tier>/` (gitignored):
 
 | File | Description |
 |---|---|
-| `roman_hlwas_<tier>_maglim_<band>_etc_zodi_{low,medium,high}_nside128.fits.gz` | Magnitude-limit map per band and zodiacal level (nside 128, RING) |
+| `roman_hlwas_<tier>_maglim_<band>_etc_zodi_medium_nside128.fits.gz` | Magnitude-limit map per band (nside 128, RING) |
 | `roman_hlwas_<tier>_coverfrac_f158_nside128.fits.gz` | Covered fraction of each nside-128 pixel (not consumed by streamobs; useful to flag thinly covered pixels near tier edges) |
 
 `hlwas_all_fullf106` also ships the F106 covered-fraction map.
@@ -147,7 +147,6 @@ See the script docstring for details.
   reference, where the DC2 selection function may be unreliable.
 - F106 over the wide tier exists only in `hlwas_all_fullf106`, which is hypothetical
   (F106 is planned only in the medium tier).
-- The `zodi_high` level clamps ~20% of F158 pixels at the edge of the background grid,
-  so those maps are slightly too deep.
-- The `-0.30` / `-0.50` mag convention shifts are medians of a range of measured offsets
-  (0.16--0.38 and 0.39--0.57 mag), so the adopted convention carries a systematic uncertainty comparable to that range.
+- The adopted `-0.30` / `-0.50` mag convention shifts lie within the measured offset
+  ranges (0.16--0.38 and 0.39--0.57 mag), so the convention carries a systematic
+  uncertainty of up to ~0.1-0.2 mag.

@@ -12,8 +12,8 @@
 # to the MAG_AUTO, truth-anchored convention of the DC2 tables by
 # F158 -0.30 / F106 -0.50 mag (romanisim + SExtractor point-source injections:
 # MAG_AUTO is shallower than PSF-optimal by 0.16-0.38 mag in F158 and
-# 0.39-0.57 mag in F106).  Medium zodiacal level by default; the _zodi_low /
-# _zodi_high maps (10th/90th percentile background) are shipped alongside.
+# 0.39-0.57 mag in F106).  Median zodiacal background over the days a position
+# is observable.
 # F106 assumed over the whole footprint with the F158 exposure pattern (not the
 # planned survey: F106 is planned in the medium tier only). This is the Roman-alone
 # configuration of Ferguson et al. (2027).

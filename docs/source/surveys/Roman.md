@@ -23,7 +23,7 @@ for the DC2 reference data sheet.
 
 | File(s) | Contents | Drives |
 |---|---|---|
-| `roman_dc2_maglim_{f106,f129,f158,f184}_nside128.fits.gz` (`dc2`); `roman_hlwas_<tier>_maglim_<band>_etc_zodi_{low,medium,high}_nside128.fits.gz` (`<tier>` = `wide`, `medium`, `all`, `all_fullf106`; configs use `medium`) | HEALPix 5σ point-source depth map, one file per band (and zodiacal level for HLWAS) | `Survey.get_maglim(band, pixel)` |
+| `roman_dc2_maglim_{f106,f129,f158,f184}_nside128.fits.gz` (`dc2`); `roman_hlwas_<tier>_maglim_<band>_etc_zodi_medium_nside128.fits.gz` (`<tier>` = `wide`, `medium`, `all`, `all_fullf106`) | HEALPix 5σ point-source depth map, one file per band (and zodiacal level for HLWAS) | `Survey.get_maglim(band, pixel)` |
 | `roman_stellar_efficiency_cutf158.csv` | `mag_f158, delta_mag, detection_eff, classification_eff, classification_detection_eff` | `Survey.get_completeness(band, mag, maglim)` — detection + star-classification probability |
 | `roman_photoerror_f158.csv` (**sample**) / `roman_photoerror_f158_catalog.csv` (**catalog**) | `delta_mag, log_mag_err` | reference-band (F158) magnitude noise draw / reported-error S/N cut |
 | `roman_photoerror_f158_nocut.csv` / `roman_photoerror_f158_catalog_nocut.csv` | same columns, no S/N selection applied | every other band (forced photometry) |
@@ -60,8 +60,7 @@ selection-function products (see Caveats).*
 exposure-time-calculator depth maps (Ferguson et al. 2027, in prep.): exact exposure
 counts from the HLWAS pointing list, Pandeia PSF-optimal 5σ depth with the local
 zodiacal background, degraded to nside 128 and shifted by F158 −0.30 / F106 −0.50 mag
-into the `MAG_AUTO` truth-anchored convention of the DC2 tables (medium zodiacal level;
-low/high maps are also shipped). F158 medians (medium zodi): wide 25.936 over
+into the `MAG_AUTO` truth-anchored convention of the DC2 tables (median zodiacal background). F158 medians (medium zodi): wide 25.936 over
 3,513 deg², medium 26.064 over 2,978 deg², all 25.978 over 6,032 deg². F106 is planned
 only in the medium tier: `hlwas_medium` ships F106 (median 26.083), and `hlwas_all`
 ships the same F106 map, which covers only 2,978 deg² (the medium-tier footprint, not
