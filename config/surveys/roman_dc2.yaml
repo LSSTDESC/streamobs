@@ -14,7 +14,7 @@ survey_files:
     # Band-specific magnitude limit maps: truth-anchored S/N=5 point-source
     # depth (desqr spatial structure from the reported errors, absolute scale
     # set by where the truth-based scatter of obs-true reaches S/N=5; F158
-    # median 25.98). The delta_mag axes of the completeness and photo-error
+    # median 26.37 at nside 128). The delta_mag axes of the completeness and photo-error
     # tables are keyed to this map's median, so any replacement map (e.g. an
     # exposure-time-scaled HLWAS map) must be expressed in the same convention,
     # i.e. scaled relative to the DC2 depth.

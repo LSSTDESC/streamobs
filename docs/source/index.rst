@@ -10,7 +10,7 @@ It now supports the following surveys (and corresponding data releases):
 - **DES**: Y6
 - **DELVE**: DR3 Gold
 - **LSST**: DC2, DP2, and expected properties for Y1, Y2, Y3, Y4, and Y5 built on the [Baseline_v5.0.0 simulation](https://survey-strategy.lsst.io/baseline/index.html)
-- **ROMAN**: DC2, and expected properties for HLWAS_all, HLWAS_medium, and HLWAS_wide
+- **ROMAN**: DC2, and expected properties for HLWAS_all, HLWAS_medium, HLWAS_wide, and a hypothetical full-footprint-F106 HLWAS_all
 
 What StreamObs Does
 -------------------

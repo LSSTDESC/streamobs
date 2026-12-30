@@ -292,7 +292,11 @@ photo-error model, so the maps and the error model describe one population.
 > 0.25-mag depth binning — so the fix (dropping `det_ok` from the anchor sample)
 > is deferred to the next product regeneration rather than regenerating for it.
 
-### Exposure-scaled quasi-depth (Option B)
+### Exposure-scaled quasi-depth (Option B; superseded for the HLWAS)
+
+> **Superseded.** The HLWAS depth maps now come from ETC depths with exact exposure
+> counts (see {doc}`roman_hlwas`); the recipe below is retained as the generic
+> exposure-scaling option and for the earlier maps.
 
 When a survey footprint has no full image simulation but does have an
 **exposure-time map** (e.g. the real Roman HLWAS tiers), depth is obtained by scaling
@@ -335,13 +339,15 @@ applied consistently across tiers.
     F106 = 26.279 < F158, F184 = 25.347 < F106. ✓
   - **DC2 4-band truth-anchored medians** 26.28 / 26.38 / 26.38 / 25.35
     (F106/F129/F158/F184) with tight 16/84 spreads (≈±0.03 mag).
-  - **HLWAS Option-B medians** match the formula to <0.001 mag:
+  - **HLWAS Option-B medians** (earlier maps, superseded by the ETC maps; see {doc}`roman_hlwas`) match the formula to <0.001 mag:
     wide 26.2842 (expected 26.2840), medium 26.2894, all 26.2894 — confirming the
     maps are on the DC2-relative convention the shared tables need.
   - **Tier consistency** in the triple-overlap region: `all ≥ medium` and
     `all ≥ wide` hold for 100% of pixels.
-  - **Footprint coverage:** DC2 ≈ 16.4 deg² (fsky 4×10⁻⁴); HLWAS wide 3372 deg²,
+  - **Footprint coverage** (earlier maps; current ETC areas are 3,513 / 2,978 / 6,032 deg²): DC2 ≈ 16.4 deg² (fsky 4×10⁻⁴); HLWAS wide 3372 deg²,
     medium 2882 deg², all 5878 deg².
+
+  *(Validation of the earlier Option-B maps; not yet redone for the ETC maps.)*
 
   ![HLWAS measured vs expected depth (Option B convention check)](_static/roman_depth_validation/measured_vs_expected.png)
 

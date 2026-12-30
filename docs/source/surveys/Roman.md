@@ -7,9 +7,10 @@
 | release | bands | footprint | reference band | median reference-band depth |
 |---|---|---|---|---|
 | `roman/dc2` | F106, F129, F158 | ~21 deg² (Roman–Rubin DC2, RA 51–56, Dec −42 to −38) | F158 | 26.375 AB |
-| `roman/hlwas_wide` | F158 | 3,513 deg² | F158 | 26.284 AB |
-| `roman/hlwas_medium` | F158 | 2,979 deg² | F158 | 26.289 AB |
-| `roman/hlwas_all` | F106, F158 | 6,033 deg² (F158); F106 covers only 2,979 deg² within this footprint (see *Depth and bands*) | F158 | 26.289 AB |
+| `roman/hlwas_wide` | F158 | 3,513 deg² | F158 | 25.936 AB |
+| `roman/hlwas_medium` | F106, F158 | 2,978 deg² | F158 | 26.064 AB |
+| `roman/hlwas_all` | F106, F158 | 6,032 deg² (F158); F106 covers only 2,978 deg² within this footprint (see *Depth and bands*) | F158 | 25.978 AB |
+| `roman/hlwas_all_fullf106` | F106, F158 | 6,032 deg² (both bands; hypothetical F106 over the full footprint) | F158 | 25.978 AB |
 
 `roman/dc2` is the calibration reference ([Troxel et al. 2023](https://arxiv.org/abs/2209.06829))
 for all completeness and photometric-error products. The HLWAS tier maps
@@ -22,15 +23,17 @@ for the DC2 reference data sheet.
 
 | File(s) | Contents | Drives |
 |---|---|---|
-| `roman_dc2_maglim_{f106,f129,f158,f184}_nside128.fits.gz` (`dc2`); `roman_hlwas_wide_maglim_f158_nside128.fits.gz`; `roman_hlwas_medium_maglim_f158_nside128.fits.gz`; `roman_hlwas_all_maglim_{f106,f158}_nside128.fits.gz` | HEALPix 5σ point-source depth map, one file per band | `Survey.get_maglim(band, pixel)` |
+| `roman_dc2_maglim_{f106,f129,f158,f184}_nside128.fits.gz` (`dc2`); `roman_hlwas_<tier>_maglim_<band>_etc_zodi_{low,medium,high}_nside128.fits.gz` (`<tier>` = `wide`, `medium`, `all`, `all_fullf106`; configs use `medium`) | HEALPix 5σ point-source depth map, one file per band (and zodiacal level for HLWAS) | `Survey.get_maglim(band, pixel)` |
 | `roman_stellar_efficiency_cutf158.csv` | `mag_f158, delta_mag, detection_eff, classification_eff, classification_detection_eff` | `Survey.get_completeness(band, mag, maglim)` — detection + star-classification probability |
 | `roman_photoerror_f158.csv` (**sample**) / `roman_photoerror_f158_catalog.csv` (**catalog**) | `delta_mag, log_mag_err` | reference-band (F158) magnitude noise draw / reported-error S/N cut |
 | `roman_photoerror_f158_nocut.csv` / `roman_photoerror_f158_catalog_nocut.csv` | same columns, no S/N selection applied | every other band (forced photometry) |
 | `roman_galaxy_misclass_cutf158.csv` | `delta_mag, missclassification_eff` | compact-galaxy contamination rate (informational; not yet consumed by the injector) |
 | `ebv_sfd98_lowres_nside_512_ring_equatorial.fits` | E(B−V) HEALPix map, shared across releases | `Survey.get_extinction(band, pixel)` |
 
+`roman_hlwas_<tier>_coverfrac_f158_nside128.fits.gz` (HLWAS only) is a covered-fraction map, not consumed by streamobs.
+
 The completeness, misclassification, and photo-error tables above are shared
-across **all four releases**; only the depth map differs per release/tier.
+across **all five releases**; only the depth map differs per release/tier.
 See *Creation* for how that sharing is implemented.
 
 ## Depth and bands
@@ -44,7 +47,7 @@ truth-based scatter). Medians: F106 = 26.276, F129 = 26.372, F158 = 26.372,
 F184 = 25.343 AB, all over the ~21 deg² DC2 footprint as shipped at nside 128
 (26.279 / 26.375 / 26.375 / 25.347 over 16.4 deg² before degrading). F184 has a map but is
 **not** one of the configured selection-function bands (see Caveats). The DC2
-maps serve as the calibration anchor for all HLWAS tier depth maps.
+maps serve as the calibration anchor for the convention of all HLWAS tier depth maps.
 
 ![Magnitude-limit maps per band, shown at their nside-1024 build resolution](../_static/roman_dc2/maglim_maps.png)
 
@@ -53,26 +56,34 @@ F106, F129, and F158, shown at the nside-1024 build resolution (the maps
 ship degraded to nside 128). F184 is excluded from the
 selection-function products (see Caveats).*
 
-**HLWAS tiers** (`hlwas_wide`, `hlwas_medium`, `hlwas_all`) — exposure-time-scaled
-quasi-depth maps anchored to the DC2 F158 truth-anchored reference depth, so
-all tiers share the $\Delta m$ convention of the DC2 tables. F158 medians:
-wide 26.289 over 3,513 deg², medium 26.290 over 2,979 deg², all 26.291 over
-6,033 deg². The `hlwas_all` release additionally ships an F106 map, but it
-only covers 2,979 deg² — the medium-tier footprint, not the full 6,033 deg²
-F158 footprint — so F106 must not be queried outside that region for this
-release; its median there is 26.194.
+**HLWAS tiers** (`hlwas_wide`, `hlwas_medium`, `hlwas_all`, `hlwas_all_fullf106`) —
+exposure-time-calculator depth maps (Ferguson et al. 2027, in prep.): exact exposure
+counts from the HLWAS pointing list, Pandeia PSF-optimal 5σ depth with the local
+zodiacal background, degraded to nside 128 and shifted by F158 −0.30 / F106 −0.50 mag
+into the `MAG_AUTO` truth-anchored convention of the DC2 tables (medium zodiacal level;
+low/high maps are also shipped). F158 medians (medium zodi): wide 25.936 over
+3,513 deg², medium 26.064 over 2,978 deg², all 25.978 over 6,032 deg². F106 is planned
+only in the medium tier: `hlwas_medium` ships F106 (median 26.083), and `hlwas_all`
+ships the same F106 map, which covers only 2,978 deg² (the medium-tier footprint, not
+the full 6,032 deg² F158 footprint), so F106 must not be queried outside that region
+for this release. `hlwas_all_fullf106` is a hypothetical release with F106 over the
+whole footprint using the F158 exposure pattern (F106 median 26.016); it is the
+Roman-alone configuration of Ferguson et al. (2027). These maps are ~0.3 mag shallower
+than the earlier exposure-scaled maps (medians 26.28--26.29). Details in
+{doc}`../roman_hlwas`.
 
 ![HLWAS all-tier all-sky depth maps in F158 and F106](../_static/roman_dc2/roman_dc2_depth.png)
 
-*All-sky Mollweide view of the HLWAS "all" tier (wide + medium + deep +
-ultra-deep) exposure-time-scaled depth maps in F158 (left, median 26.289 AB)
-and F106 (right, median 26.194 AB), both anchored to the DC2 truth-anchored
-S/N = 5 reference (nside 128). Off-footprint pixels are shown in white.*
+*(Figure predates the ETC maps; to be regenerated.) All-sky Mollweide view of the
+earlier exposure-time-scaled depth maps of the HLWAS "all" tier in F158 (left, median
+26.289 AB) and F106 (right, median 26.194 AB), nside 128. Off-footprint pixels are
+shown in white.*
 
 **Band coverage.** The reference band is **F158** in every release.
 `roman/dc2` additionally supports F106 and F129 (bands configured:
-`[F106, F129, F158]`). The HLWAS tiers support only F158, except
-`hlwas_all`, which also ships the restricted-footprint F106 map above.
+`[F106, F129, F158]`). `hlwas_wide` supports only F158; `hlwas_medium` and `hlwas_all`
+support F106 + F158 (F106 only over the medium tier, 2,978 deg²); `hlwas_all_fullf106`
+supports F106 + F158 over the full footprint (hypothetical).
 F184 is excluded from every release's configured bands (see Caveats).
 
 ## Photometric errors
@@ -159,13 +170,13 @@ photo_error = survey.get_photo_error(
 ```
 
 For the HLWAS tiers, substitute `release="hlwas_wide"`, `release="hlwas_medium"`,
-or `release="hlwas_all"`. The completeness and photo-error tables are shared
+`release="hlwas_all"`, or `release="hlwas_all_fullf106"`. The completeness and photo-error tables are shared
 across all releases; only the depth map differs per tier.
 
 ## Caveats
 
 * Selection functions are derived from the ~20 deg² DC2 calibration region and
-  extrapolated across the full footprint — including the HLWAS (~3,400–5,900 deg²) —
+  extrapolated across the full footprint — including the HLWAS (~3,000–6,000 deg²) —
   through the local magnitude-limit parameterisation $\Delta m = m - m_{\rm lim}$.
 * The size-envelope classifier is **single-band F158**; morphological
   performance in other bands is not separately characterised.
@@ -173,8 +184,8 @@ across all releases; only the depth map differs per tier.
   in the community-defined HLWAS and has an unresolved chromatic calibration
   issue in the DC2 mock.
 * DC2 simulations correspond to the HLIS reference design depth (~26.9 AB in
-  F158); HLWAS-wide behaviour (~26.3 AB) is obtained by translation in
-  $\Delta m$, relying on the universality of the $\Delta m$ parameterisation.
+  F158); HLWAS behaviour (F158 ~25.9–26.1 AB in the truth-anchored convention) is obtained by
+  translation in $\Delta m$, relying on the universality of the $\Delta m$ parameterisation.
 * The `hlwas_all` map includes deep/ultra-deep pixels where the DC2-derived
   selection function may be unreliable (see {doc}`../roman_hlwas`).
 * `get_photo_error` returns `NaN` for magnitudes brighter than the configured
@@ -205,10 +216,10 @@ selection), enabling direct characterisation of photometric uncertainties,
 detection efficiencies, and stellar classification performance. For detailed
 construction steps see {doc}`../roman_dc2`.
 
-The HLWAS tiers (`hlwas_wide`, `hlwas_medium`, `hlwas_all`) reuse the
+The HLWAS tiers (`hlwas_wide`, `hlwas_medium`, `hlwas_all`, `hlwas_all_fullf106`) reuse the
 DC2-derived completeness, misclassification, and photo-error tables unchanged
-and pair them with their own exposure-time-scaled depth maps
-(`scripts/roman/build_hlwas_maglim_maps.py`); only `roman/dc2` itself is
+and pair them with their own ETC depth maps
+(`scripts/roman/build_hlis_etc_maglim_maps.py`); only `roman/dc2` itself is
 independently derived end-to-end
 (`scripts/roman/create_streamobs_files_hlwas.py`).
 
@@ -221,21 +232,15 @@ across the survey footprint.
 is shifted to the S/N = 5 magnitude of the truth-based scatter of
 (obs − true). Truth-anchored DC2 F158 median: 26.375 AB.
 
-**HLWAS tiers** (Option B — DC2 truth-anchored, exposure-ratio scaling):
-
-$$
-{\rm depth(pix)} = {\rm DC2\_REF\_DEPTH} + 1.25 \cdot \log_{10}\!\left(\frac{t({\rm pix})}{{\rm DC2\_REF\_EXPTIME}}\right)
-$$
-
-with `DC2_REF_DEPTH` = 26.375 AB (F158) / 26.279 AB (F106) — the median of the
-corresponding DC2 truth-anchored maglim map — and `DC2_REF_EXPTIME` = 770.0 s
-(the DC2 HLIS reference per-pixel exposure = 5.5 dithers × 140 s/exposure,
-Troxel et al. 2023 Sec. 3.1); `t(pix)` is the per-pixel exposure time from the
-tier's `.hsp` exposure-time map, used directly. F158 wide ≈ medium (single-band)
-because medium's extra HLWAS depth vs. wide is in additional bands, not F158
-alone; both tiers have the same F158-only median exposure time (~645 s) and
-the same DC2 reference anchor. Generated by
-`scripts/roman/build_hlwas_maglim_maps.py`.
+**HLWAS tiers** (ETC depth maps; Ferguson et al. 2027, in prep.): exact exposure counts
+per pixel from the HLWAS pointing list and pysiaf detector footprints (nside 16384);
+Pandeia PSF-optimal 5σ point-source S/N with the local zodiacal background (zodipy);
+degraded to nside 128 by averaging the limiting flux; then shifted by F158 −0.30 /
+F106 −0.50 mag into the `MAG_AUTO` truth-anchored convention of the DC2 tables
+(romanisim + SExtractor point-source injections show `MAG_AUTO` is shallower than
+PSF-optimal by 0.16–0.38 mag in F158 and 0.39–0.57 mag in F106). Built by
+`scripts/roman/build_hlis_etc_maglim_maps.py` (supersedes the earlier exposure-scaling
+recipe of `scripts/roman/build_hlwas_maglim_maps.py`); see {doc}`../roman_hlwas`.
 
 ### Star/galaxy classification
 

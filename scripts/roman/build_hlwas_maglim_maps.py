@@ -1,4 +1,8 @@
 """
+SUPERSEDED by build_hlis_etc_maglim_maps.py (ETC depth maps with exact exposure
+counts; Ferguson et al. 2027, in prep.).  Kept for reference only; its maps are
+~0.3 mag deeper than the current ones.
+
 Build exposure-time-scaled magnitude-limit maps for the Roman HLWAS tiers.
 
 Reads the HLWAS exposure-time HEALPix sparse maps (.hsp) from the

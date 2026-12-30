@@ -97,7 +97,8 @@ Detail and derivation: `docs/source/balrog_selection_functions.md`,
 ### Roman
 
 - `roman_dc2` — reference HLIS depth mock, F106/F129/F158.
-- `roman_hlwas_wide`, `_medium`, `_all` — HLWAS tiers.
+- `roman_hlwas_wide`, `_medium`, `_all` — HLWAS tiers (ETC depth maps, Ferguson et al. 2027).
+- `roman_hlwas_all_fullf106` — hypothetical HLWAS-all with F106 over the whole footprint (F158 exposure pattern).
 
 ## Shared files
 

@@ -51,8 +51,8 @@ def _hlwas_entry(tier, release, bands=None):
     release : str
         Release string passed to Survey.load() (e.g. 'hlwas_wide').
     bands : list[str] or None
-        Expected bands and maglim bands.  Defaults to ['F158'] for wide/medium;
-        pass ['F106', 'F158'] for hlwas_all which has both maps.
+        Expected bands and maglim bands.  Defaults to ['F158'] (wide);
+        pass ['F106', 'F158'] for the medium, all and all_fullf106 releases.
     """
     if bands is None:
         bands = ["F158"]
@@ -229,8 +229,9 @@ SURVEY_REGISTRY = [
     },
     # Roman HLWAS tiers — skipped until per-tier config files are present
     _hlwas_entry("hlwas_wide", "hlwas_wide"),
-    _hlwas_entry("hlwas_medium", "hlwas_medium"),
+    _hlwas_entry("hlwas_medium", "hlwas_medium", bands=["F106", "F158"]),
     _hlwas_entry("hlwas_all", "hlwas_all", bands=["F106", "F158"]),
+    _hlwas_entry("hlwas_all_fullf106", "hlwas_all_fullf106", bands=["F106", "F158"]),
 ]
 
 
