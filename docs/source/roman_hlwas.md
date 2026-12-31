@@ -1,8 +1,7 @@
 # Roman HLWAS Survey Files
 
 This page is the **data sheet** for the real-footprint Roman High Latitude Wide Area
-Survey (HLWAS) releases: `hlwas_wide`, `hlwas_medium`, `hlwas_all`, and the
-hypothetical `hlwas_all_fullf106`. All four reuse the DC2-derived selection-function
+Survey (HLWAS) releases: `hlwas_wide`, `hlwas_medium`, and `hlwas_all`. All three reuse the DC2-derived selection-function
 tables ({doc}`roman_dc2`); the only release-specific products are the magnitude-limit
 maps. These are exposure-time-calculator (ETC) depth maps from Ferguson et al. (2027,
 in prep.), shifted into the truth-anchored `MAG_AUTO` convention of the DC2 tables (see
@@ -22,18 +21,12 @@ PSF-optimal value is the same map before the convention shift.
 | `hlwas_wide`   | F158 | 25.936 | 26.24 | -- | 3,513 deg² |
 | `hlwas_medium` | F106, F158 | 26.064 | 26.36 | 26.083 | 2,978 deg² |
 | `hlwas_all`    | F106, F158 | 25.978 | 26.28 | 26.083 (medium tier only, 2,978 deg²) | 6,032 deg² |
-| `hlwas_all_fullf106` | F106, F158 | 25.978 | -- | 26.016 | 6,032 deg² |
 
 - `hlwas_wide`: F158 only.
 - `hlwas_medium`: F106 is newly added relative to the earlier maps.
 - `hlwas_all`: all tiers stacked. F106 is planned only in the medium tier, so the F106
   map covers only the medium part of the footprint (2,978 deg²) and must not be
   queried elsewhere.
-- `hlwas_all_fullf106` (`config/surveys/roman_hlwas_all_fullf106.yaml`): a
-  **hypothetical** configuration with F106 over the whole footprint, using the F158
-  exposure pattern. F106 is not actually planned in the wide tier. This is the
-  configuration used for the Roman-alone channel of Ferguson et al. (2027). It ships
-  covered-fraction maps for both bands.
 
 The PSF-optimal F158 medians agree with the
 [STScI community-defined HLWAS median 5σ point-source depths](https://roman-docs.stsci.edu/roman-community-defined-surveys/high-latitude-wide-area-survey)
@@ -82,8 +75,6 @@ Per release, in `data/surveys/roman_hlwas_<tier>/` (gitignored):
 | `roman_hlwas_<tier>_maglim_<band>_etc_zodi_medium_nside128.fits.gz` | Magnitude-limit map per band (nside 128, RING) |
 | `roman_hlwas_<tier>_coverfrac_f158_nside128.fits.gz` | Covered fraction of each nside-128 pixel (not consumed by streamobs; useful to flag thinly covered pixels near tier edges) |
 
-`hlwas_all_fullf106` also ships the F106 covered-fraction map.
-
 ## Selection-function tables
 
 The completeness and photo-error tables are **identical** to `roman_dc2` and live
@@ -102,13 +93,13 @@ how they are derived.
 ## Configuration
 
 Each release is a YAML in `config/surveys/`: `roman_hlwas_wide.yaml`,
-`roman_hlwas_medium.yaml`, `roman_hlwas_all.yaml`, `roman_hlwas_all_fullf106.yaml`
-(releases `hlwas_wide`, `hlwas_medium`, `hlwas_all`, `hlwas_all_fullf106`). Maps
+`roman_hlwas_medium.yaml`, `roman_hlwas_all.yaml`
+(releases `hlwas_wide`, `hlwas_medium`, `hlwas_all`). Maps
 referenced are the medium-zodi ones. F184 is excluded per the DC2 documentation;
 extinction coefficients and the saturation threshold are copied from `roman_dc2.yaml`.
 
 The column namespace per release is `{name}_{release}`, e.g. `roman_hlwas_wide`,
-`roman_hlwas_all_fullf106`.
+`roman_hlwas_all`.
 
 ## Using the surveys in streamobs
 
@@ -145,8 +136,7 @@ See the script docstring for details.
   extrapolation in area.
 - Deep and ultra-deep tier pixels in `hlwas_all` have local limits well beyond the DC2
   reference, where the DC2 selection function may be unreliable.
-- F106 over the wide tier exists only in `hlwas_all_fullf106`, which is hypothetical
-  (F106 is planned only in the medium tier).
+- No release carries F106 over the wide tier, where it is not planned.
 - The adopted `-0.30` / `-0.50` mag convention shifts lie within the measured offset
   ranges (0.16--0.38 and 0.39--0.57 mag), so the convention carries a systematic
   uncertainty of up to ~0.1-0.2 mag.

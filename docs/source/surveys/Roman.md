@@ -10,7 +10,6 @@
 | `roman/hlwas_wide` | F158 | 3,513 deg² | F158 | 25.936 AB |
 | `roman/hlwas_medium` | F106, F158 | 2,978 deg² | F158 | 26.064 AB |
 | `roman/hlwas_all` | F106, F158 | 6,032 deg² (F158); F106 covers only 2,978 deg² within this footprint (see *Depth and bands*) | F158 | 25.978 AB |
-| `roman/hlwas_all_fullf106` | F106, F158 | 6,032 deg² (both bands; hypothetical F106 over the full footprint) | F158 | 25.978 AB |
 
 `roman/dc2` is the calibration reference ([Troxel et al. 2023](https://arxiv.org/abs/2209.06829))
 for all completeness and photometric-error products. The HLWAS tier maps
@@ -23,7 +22,7 @@ for the DC2 reference data sheet.
 
 | File(s) | Contents | Drives |
 |---|---|---|
-| `roman_dc2_maglim_{f106,f129,f158,f184}_nside128.fits.gz` (`dc2`); `roman_hlwas_<tier>_maglim_<band>_etc_zodi_medium_nside128.fits.gz` (`<tier>` = `wide`, `medium`, `all`, `all_fullf106`) | HEALPix 5σ point-source depth map, one file per band (and zodiacal level for HLWAS) | `Survey.get_maglim(band, pixel)` |
+| `roman_dc2_maglim_{f106,f129,f158,f184}_nside128.fits.gz` (`dc2`); `roman_hlwas_<tier>_maglim_<band>_etc_zodi_medium_nside128.fits.gz` (`<tier>` = `wide`, `medium`, `all`) | HEALPix 5σ point-source depth map, one file per band (and zodiacal level for HLWAS) | `Survey.get_maglim(band, pixel)` |
 | `roman_stellar_efficiency_cutf158.csv` | `mag_f158, delta_mag, detection_eff, classification_eff, classification_detection_eff` | `Survey.get_completeness(band, mag, maglim)` — detection + star-classification probability |
 | `roman_photoerror_f158.csv` (**sample**) / `roman_photoerror_f158_catalog.csv` (**catalog**) | `delta_mag, log_mag_err` | reference-band (F158) magnitude noise draw / reported-error S/N cut |
 | `roman_photoerror_f158_nocut.csv` / `roman_photoerror_f158_catalog_nocut.csv` | same columns, no S/N selection applied | every other band (forced photometry) |
@@ -56,7 +55,7 @@ F106, F129, and F158, shown at the nside-1024 build resolution (the maps
 ship degraded to nside 128). F184 is excluded from the
 selection-function products (see Caveats).*
 
-**HLWAS tiers** (`hlwas_wide`, `hlwas_medium`, `hlwas_all`, `hlwas_all_fullf106`) —
+**HLWAS tiers** (`hlwas_wide`, `hlwas_medium`, `hlwas_all`) —
 exposure-time-calculator depth maps (Ferguson et al. 2027, in prep.): exact exposure
 counts from the HLWAS pointing list, Pandeia PSF-optimal 5σ depth with the local
 zodiacal background, degraded to nside 128 and shifted by F158 −0.30 / F106 −0.50 mag
@@ -65,9 +64,7 @@ into the `MAG_AUTO` truth-anchored convention of the DC2 tables (median zodiacal
 only in the medium tier: `hlwas_medium` ships F106 (median 26.083), and `hlwas_all`
 ships the same F106 map, which covers only 2,978 deg² (the medium-tier footprint, not
 the full 6,032 deg² F158 footprint), so F106 must not be queried outside that region
-for this release. `hlwas_all_fullf106` is a hypothetical release with F106 over the
-whole footprint using the F158 exposure pattern (F106 median 26.016); it is the
-Roman-alone configuration of Ferguson et al. (2027). These maps are ~0.3 mag shallower
+for this release. These maps are ~0.3 mag shallower
 than the earlier exposure-scaled maps (medians 26.28--26.29). Details in
 {doc}`../roman_hlwas`.
 
@@ -81,8 +78,7 @@ shown in white.*
 **Band coverage.** The reference band is **F158** in every release.
 `roman/dc2` additionally supports F106 and F129 (bands configured:
 `[F106, F129, F158]`). `hlwas_wide` supports only F158; `hlwas_medium` and `hlwas_all`
-support F106 + F158 (F106 only over the medium tier, 2,978 deg²); `hlwas_all_fullf106`
-supports F106 + F158 over the full footprint (hypothetical).
+support F106 + F158 (F106 only over the medium tier, 2,978 deg²).
 F184 is excluded from every release's configured bands (see Caveats).
 
 ## Photometric errors
@@ -169,7 +165,7 @@ photo_error = survey.get_photo_error(
 ```
 
 For the HLWAS tiers, substitute `release="hlwas_wide"`, `release="hlwas_medium"`,
-`release="hlwas_all"`, or `release="hlwas_all_fullf106"`. The completeness and photo-error tables are shared
+or `release="hlwas_all"`. The completeness and photo-error tables are shared
 across all releases; only the depth map differs per tier.
 
 ## Caveats
@@ -215,7 +211,7 @@ selection), enabling direct characterisation of photometric uncertainties,
 detection efficiencies, and stellar classification performance. For detailed
 construction steps see {doc}`../roman_dc2`.
 
-The HLWAS tiers (`hlwas_wide`, `hlwas_medium`, `hlwas_all`, `hlwas_all_fullf106`) reuse the
+The HLWAS tiers (`hlwas_wide`, `hlwas_medium`, `hlwas_all`) reuse the
 DC2-derived completeness, misclassification, and photo-error tables unchanged
 and pair them with their own ETC depth maps
 (`scripts/roman/build_hlis_etc_maglim_maps.py`); only `roman/dc2` itself is

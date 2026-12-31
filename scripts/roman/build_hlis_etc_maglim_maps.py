@@ -33,9 +33,6 @@ This script takes those PSF-optimal nside-128 maps and
   data/surveys/roman_hlwas_<tier>/roman_hlwas_<tier>_maglim_<band>_etc_zodi_<zodi>_nside128.fits.gz
   plus the F158 covered-fraction map of each nside-128 pixel
   (roman_hlwas_<tier>_coverfrac_f158_nside128.fits.gz);
-* writes the hypothetical full-footprint F106 maps (F106 imaging with the F158
-  exposure pattern over the wide tier too, the configuration used for the
-  Roman-alone channel of Ferguson et al.) to data/surveys/roman_hlwas_all_fullf106/.
 
 F106 is planned only in the medium tier, so the physical releases carry F106
 only where it is observed (medium, and the medium part of 'all').
@@ -65,9 +62,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.normpath(os.path.join(HERE, "..", "..", "data", "surveys"))
 
 
-def psf_name(band, zodi, full=False):
-    v = "_fullhlwas" if full else ""
-    return f"hlwas_all_maglim_{band.lower()}_etc_exactexp_psf{v}_zodi_{zodi}_nside{NSIDE}.fits.gz"
+def psf_name(band, zodi):
+    return f"hlwas_all_maglim_{band.lower()}_etc_exactexp_psf_zodi_{zodi}_nside{NSIDE}.fits.gz"
 
 
 def read(path):
@@ -132,21 +128,6 @@ def main():
             good &= masks[tier]
         write(cf, good, os.path.join(DATA, rel, f"{rel}_coverfrac_f158_nside{NSIDE}.fits.gz"), [("CONTENT", "covered fraction")])
         link_tables(rel)
-
-    print("roman_hlwas_all_fullf106 (hypothetical F106 over the whole footprint)")
-    rel = "roman_hlwas_all_fullf106"
-    for band in ("F158", "F106"):
-        for zodi in ZODI:
-            src = os.path.join(a.psf_dir, psf_name(band, zodi, full=(band == "F106")))
-            m, good = read(src)
-            hdr = [("BAND", band), ("ZODI", zodi), ("CONVENT", "MAG_AUTO"),
-                   ("OFFSET", OFFSET[band]), ("SRCMAP", os.path.basename(src)[:68]), ("SRCMD5", md5(src))]
-            write(m + OFFSET[band], good, os.path.join(
-                DATA, rel, f"{rel}_maglim_{band.lower()}_etc_zodi_{zodi}_nside{NSIDE}.fits.gz"), hdr)
-    for band, f in (("f158", "hlwas_all_f158_coverage_frac"), ("f106", "hlwas_all_f106_fullhlwas_coverage_frac")):
-        cf, good = read(os.path.join(a.psf_dir, f"{f}_nside{NSIDE}.fits.gz"))
-        write(cf, good, os.path.join(DATA, rel, f"{rel}_coverfrac_{band}_nside{NSIDE}.fits.gz"), [("CONTENT", "covered fraction")])
-    link_tables(rel)
 
 
 if __name__ == "__main__":

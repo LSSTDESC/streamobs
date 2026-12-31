@@ -56,8 +56,7 @@ survey_files:
     log_photo_error_sample_nocut: roman_photoerror_f158_nocut.csv
 
 survey_properties:
-    # F158 only: F106 is planned in the medium tier only (see roman_hlwas_all_fullf106
-    # for a hypothetical full-footprint F106); F184 is excluded (deep-tier-only in
+    # F158 only: F106 is planned in the medium tier only; F184 is excluded (deep-tier-only in
     # the community-defined HLWAS and has a known chromatic calibration issue in the
     # DC2 mock, Troxel+23 Sec 5.3).
     bands: ['F158']
